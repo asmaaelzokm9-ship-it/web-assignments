@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Projects</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f6f7fb;
+      color: #202636;
+    }
+
+    h1 {
+      margin: 0 0 18px 0;
+      font-size: 26px;
+    }
+
+    /* Mobile first: one column. The gap gives 1rem vertically and horizontally. */
+    .grid-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .project {
+      padding: 18px;
+      background: #ffffff;
+      border: 1px solid #e0e4ee;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(20, 30, 50, 0.06);
+    }
+
+    .project h2 {
+      margin: 0 0 8px 0;
+      font-size: 18px;
+    }
+
+    .project p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #515a6e;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #e8f0fe;
+      color: #1a5ec4;
+      font-size: 12px;
+    }
+
+    /* Tablet: two columns. */
+    @media (min-width: 640px) {
+      .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Desktop: three columns. */
+    @media (min-width: 1024px) {
+      .grid-container {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>My Projects</h1>
+
+  <div class="grid-container">
+    <article class="project">
+      <h2>Recipe Finder</h2>
+      <p>A small site where you search a dish, read the ingredients and add it to a weekly plan.</p>
+      <span class="tag">HTML / CSS / JS</span>
+    </article>
+    <article class="project">
+      <h2>Weather Dashboard</h2>
+      <p>Search a city and see the current weather plus a short forecast for the next days.</p>
+      <span class="tag">JavaScript</span>
+    </article>
+    <article class="project">
+      <h2>Flashcards</h2>
+      <p>A study app that shows a word, flips to the definition, and counts your right and wrong answers.</p>
+      <span class="tag">JavaScript classes</span>
+    </article>
+    <article class="project">
+      <h2>Personality Quiz</h2>
+      <p>A three-question quiz with answer choices, a checked state and a result at the bottom.</p>
+      <span class="tag">DOM events</span>
+    </article>
+    <article class="project">
+      <h2>Compass Game</h2>
+      <p>A small puzzle where you swap direction letters until the compass is right.</p>
+      <span class="tag">JavaScript</span>
+    </article>
+    <article class="project">
+      <h2>Tip Calculator</h2>
+      <p>Enter a bill, get the 15% tip and the total, with a friendly error message for bad input.</p>
+      <span class="tag">Forms</span>
+    </article>
+  </div>
+</body>
+</html>
