@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem 1 - On Sale badge</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;                 /* centre the card on the page */
+      justify-content: center;
+      align-items: center;
+      background: #f1f5f9;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .card {
+      position: relative;            /* reference box for the badge */
+      width: 260px;
+      height: 200px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .badge {
+      position: absolute;            /* positioned relative to .card */
+      top: -12px;                    /* sticks out above the border  */
+      right: -16px;                  /* sticks out to the right      */
+      z-index: 10;                   /* stays on top of the card     */
+      background: #ef4444;
+      color: #fff;
+      font-weight: bold;
+      font-size: 0.85rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">On Sale!</span>
+    Product Card
+  </div>
+</body>
+</html>

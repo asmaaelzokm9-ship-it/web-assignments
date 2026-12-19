@@ -1,0 +1,99 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Open Sans', Arial, sans-serif;
+  background-color: #d0e6df;
+  color: #6b7280;
+}
+
+.hidden { display: none !important; }
+
+section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ---------- menu ---------- */
+.menu-box, .results-box {
+  background: #fff;
+  border-radius: 6px;
+  padding: 20px 30px;
+  text-align: center;
+  min-width: 260px;
+}
+.menu-box h1 { margin: 0; font-size: 1.2rem; }
+.menu-box p  { margin: 4px 0 14px; font-size: 0.8rem; }
+
+.choice {
+  padding: 10px;
+  margin-bottom: 8px;
+  background: #f8f8f8;
+  border-bottom: 1px solid #ddd;
+  color: #333;
+  cursor: pointer;
+}
+.choice:hover { background: #eef6f3; }
+
+/* ---------- flashcard ---------- */
+#flashcard-container {
+  position: relative;
+  width: 230px;
+  height: 160px;
+}
+
+.flashcard-box {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+  border-radius: 6px;
+  text-align: center;
+  cursor: grab;
+  touch-action: none;                 /* needed so touch dragging works */
+  user-select: none;
+}
+.flashcard-box.front { background: #62c8ff; color: #fff; border-bottom: 6px solid #1aa7ff; font-size: 1.5rem; }
+.flashcard-box.back  { background: #fff; color: #333; border-bottom: 6px solid #ffc04d; font-size: 0.95rem; }
+
+.slide-in { animation: slideIn 0.4s ease-out; }
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(40px) scale(0.9); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.status {
+  width: 230px;
+  margin-top: 14px;
+  padding: 6px 10px;
+  background: #b8dcd7;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+/* ---------- results ---------- */
+.results-box h1 { margin: 0; font-size: 1.5rem; }
+.percent-box { margin: 8px 0; }
+.percent { font-size: 3rem; }
+.percent-sign { font-size: 0.8rem; }
+.stats { margin: 0 0 12px; font-size: 0.85rem; }
+
+.results-box button {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  border: none;
+  border-bottom: 1px solid #ccc;
+  background: #f8f8f8;
+  color: #333;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.results-box button:hover { background: #eef6f3; }

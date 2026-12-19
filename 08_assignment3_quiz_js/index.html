@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Mobile support: 100% zoom and width = device width -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adopt A Dog And We'll Reveal A Deep Truth About You</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="constants.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1 class="page-title">Adopt A Dog And We'll Reveal A Deep Truth About You</h1>
+      <p class="subtitle">This is your pupper of truth.</p>
+      <p class="byline">By Your Name</p>
+    </header>
+
+    <section id="question-one">
+      <div class="question-header"><h2>Pick a pup:</h2></div>
+      <div class="choice-grid">
+        <div class="choice-grid-item" data-question-id="one" data-choice-id="blep">
+          <img class="choice-image" src="images/blepdog.jpg" alt="blep dog">
+          <img class="checkbox" src="images/unchecked.png" alt="unchecked">
+        </div>
+        <div class="choice-grid-item" data-question-id="one" data-choice-id="burger">
+          <img class="choice-image" src="images/burgerdog.jpg" alt="burger dog">
+          <img class="checkbox" src="images/unchecked.png" alt="unchecked">
+        </div>
+        <div class="choice-grid-item" data-question-id="one" data-choice-id="cart">
+          <img class="choice-image" src="images/cartdog.jpg" alt="cart dog">
+          <img class="checkbox" src="images/unchecked.png" alt="unchecked">
+        </div>
+        <div class="choice-grid-item" data-question-id="one" data-choice-id="dopey">
+          <img class="choice-image" src="images/dopeydog.jpg" alt="dopey dog">
+          <img class="checkbox" src="images/unchecked.png" alt="unchecked">
+        </div>
+        <div class="choice-grid-item" data-question-id="one" data-choice-id="happy">
+          <img class="choice-image" src="images/happydog.jpg" alt="happy dog">
+          <img class="checkbox" src="images/unchecked.png" alt="unchecked">
+        </div>
+        <div class="choice-grid-item" data-question-id="one" data-choice-id="mlem">
+          <img class="choice-image" src="images/mlemdog.jpg" alt="mlem dog">
+          <img class="checkbox" src="images/unchecked.png" alt="unchecked">
+        </div>
+        <div class="choice-grid-item" data-question-id="one" data-choice-id="nerd">
+          <img class="choice-image" src="images/nerddog.jpg" alt="nerd dog">
+          <img class="checkbox" src="images/unchecked.png" alt="unchecked">
+        </div>
+        <div class="choice-grid-item" data-question-id="one" data-choice-id="shy">
+          <img class="choice-image" src="images/shydog.jpg" alt="shy dog">
+          <img class="checkbox" src="images/unchecked.png" alt="unchecked">
+        </div>
+        <div class="choice-grid-item" data-question-id="one" data-choice-id="sleepy">
+          <img class="choice-image" src="images/sleepydog.jpg" alt="sleepy dog">
+          <img class="checkbox" src="images/unchecked.png" alt="unchecked">
+        </div>
+      </div>
+    </section>
+
+    <section id="question-two">
+      <div class="question-header"><h2>Pick a dog bed:</h2></div>
+      <div class="choice-grid">
+        <div class="choice-grid-item" data-question-id="two" data-choice-id="sleepy">
+          <img class="choice-image" src="images/sleepybed.jpg" alt="sleepy bed">
+          <img class="checkbox" src="images/unchecked.png" alt="unchecked">
+        </div>
+        <div class="choice-grid-item" data-question-id="two" data-choice-id="nerd">
+          <img class="choice-image" src="images/nerdbed.jpg" alt="nerd bed">
+          <img class="checkbox" src="images/unchecked.png" alt="unchecked">
+        </div>
+        <div class="choice-grid-item" data-question-id="two" data-choice-id="burger">
+          <img class="choice-image" src="images/burgerbed.jpg" alt="burger bed">
+          <img class="checkbox" src="images/unchecked.png" alt="unchecked">
+        </div>
+        <div class="choice-grid-item" data-question-id="two" data-choice-id="happy">
+          <img class="choice-image" src="images/happybed.jpg" alt="happy bed">
+          <img class="checkbox" src="images/unchecked.png" alt="unchecked">
+        </div>
+        <div class="choice-grid-item" data-question-id="two" data-choice-id="mlem">
+          <img class="choice-image" src="images/mlembed.jpg" alt="mlem bed">
+          <img class="checkbox" src="images/unchecked.png" alt="unchecked">
+        </div>
+        <div class="choice-grid-item" data-question-id="two" data-choice-id="shy">
+          <img class="choice-image" src="images/shybed.jpg" alt="shy bed">
+          <img class="checkbox" src="images/unchecked.png" alt="unchecked">
+        </div>
+      </div>
+    </section>
+
+    <section id="question-three">
+      <div class="question-header"><h2>Pick a toy:</h2></div>
+      <div class="choice-grid">
+        <div class="choice-grid-item" data-question-id="three" data-choice-id="blep">
+          <img class="choice-image" src="images/bleptoy.jpg" alt="blep toy">
+          <img class="checkbox" src="images/unchecked.png" alt="unchecked">
+        </div>
+        <div class="choice-grid-item" data-question-id="three" data-choice-id="dopey">
+          <img class="choice-image" src="images/dopeytoy.jpg" alt="dopey toy">
+          <img class="checkbox" src="images/unchecked.png" alt="unchecked">
+        </div>
+        <div class="choice-grid-item" data-question-id="three" data-choice-id="cart">
+          <img class="choice-image" src="images/carttoy.jpg" alt="cart toy">
+          <img class="checkbox" src="images/unchecked.png" alt="unchecked">
+        </div>
+      </div>
+    </section>
+
+    <section id="results" hidden>
+      <h2 id="result-title"></h2>
+      <p id="result-contents"></p>
+      <button id="restart-button" type="button">Restart quiz</button>
+    </section>
+  </div>
+</body>
+</html>

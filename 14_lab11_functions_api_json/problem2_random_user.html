@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Random User Profile</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f1f5f9; text-align: center; padding: 1rem; }
+    button { padding: 0.6rem 1.2rem; border: none; border-radius: 6px; background: #2563eb; color: #fff; font-weight: bold; cursor: pointer; }
+    #user-profile { margin-top: 1.5rem; }
+    #user-profile img { width: 100px; height: 100px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+    #user-profile h1 { font-size: 1.1rem; margin: 0.5rem 0 0.2rem; }
+    #user-profile p  { margin: 0; color: #64748b; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <h2>2. Random User Profile</h2>
+  <p>Click the button to fetch and display a random user from a public API.</p>
+  <button id="fetch-btn">Fetch Random User</button>
+  <div id="user-profile"></div>
+
+  <script>
+    const profile = document.getElementById('user-profile');
+
+    document.getElementById('fetch-btn').addEventListener('click', () => {
+      fetch('https://randomuser.me/api/')
+        .then(response => response.json())          // 1st .then: parse the JSON
+        .then(data => {                              // 2nd .then: use the parsed object
+          const user  = data.results[0];
+          const name  = user.name.first + ' ' + user.name.last;
+          const email = user.email;
+          const photo = user.picture.large;
+
+          profile.innerHTML = '';                    // clear the previous user
+
+          const img = document.createElement('img');
+          img.src = photo;
+          img.alt = name;
+
+          const h1 = document.createElement('h1');
+          h1.textContent = name;
+
+          const p = document.createElement('p');
+          p.textContent = email;
+
+          profile.append(img, h1, p);
+        })
+        .catch(error => console.error('Error fetching user:', error));
+    });
+  </script>
+</body>
+</html>

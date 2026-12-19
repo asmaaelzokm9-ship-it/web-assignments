@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather App</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #e0f2fe; text-align: center; padding: 1rem; }
+    input { padding: 0.5rem; border: 1px solid #94a3b8; border-radius: 6px; }
+    button { padding: 0.5rem 1rem; border: none; border-radius: 6px; background: #0284c7; color: #fff; font-weight: bold; cursor: pointer; }
+    #loading { display: none; margin-top: 1rem; color: #475569; }
+    #weather-result { margin: 1.5rem auto; max-width: 320px; padding: 1rem; background: #fff; border-radius: 8px; }
+    #weather-result:empty { display: none; }
+    .error { color: #dc2626; }
+    .icon { font-size: 3rem; }
+  </style>
+</head>
+<body>
+  <h2>Weather App</h2>
+  <input type="text" id="city-input" placeholder="Enter a city, e.g. Cairo">
+  <button id="search-btn">Search</button>
+
+  <div id="loading">Loading...</div>
+  <div id="weather-result"></div>
+
+  <script>
+    const API_KEY = 'YOUR_API_KEY';        // free key from openweathermap.org
+
+    // Closure: the cache object is private to the returned function
+    function createWeatherCache() {
+      const cache = {};
+
+      return async function getWeather(city) {
+        const key = city.trim().toLowerCase();
+
+        if (cache[key]) {                                   // 1. cached? return immediately
+          return { data: cache[key], fromCache: true };
+        }
+
+        const url = 'https://api.openweathermap.org/data/2.5/weather?q=' +
+                    encodeURIComponent(city) + '&appid=' + API_KEY;
+        const response = await fetch(url);                  // 2. otherwise call the API
+        if (!response.ok) {
+          throw new Error(response.status === 404 ? 'City not found.' : 'Weather service error (' + response.status + ').');
+        }
+        const data = await response.json();
+        cache[key] = data;                                  // 3. store the successful response
+        return { data, fromCache: false };
+      };
+    }
+
+    const getWeather = createWeatherCache();
+
+    const cityInput = document.getElementById('city-input');
+    const loading   = document.getElementById('loading');
+    const result    = document.getElementById('weather-result');
+
+    const emojiFor = {
+      Clear: '\u2600\uFE0F', Clouds: '\u2601\uFE0F', Rain: '\uD83C\uDF27\uFE0F',
+      Drizzle: '\uD83C\uDF26\uFE0F', Thunderstorm: '\u26C8\uFE0F',
+      Snow: '\u2744\uFE0F', Mist: '\uD83C\uDF2B\uFE0F', Haze: '\uD83C\uDF2B\uFE0F', Fog: '\uD83C\uDF2B\uFE0F'
+    };
+
+    async function search() {
+      const city = cityInput.value.trim();
+      if (city === '') {
+        result.innerHTML = '<p class="error">Please enter a city name.</p>';
+        return;
+      }
+
+      result.innerHTML = '';
+      loading.style.display = 'block';
+
+      try {
+        const { data, fromCache } = await getWeather(city);
+        const celsius = (data.main.temp - 273.15).toFixed(1);   // Kelvin -> Celsius
+        const condition = data.weather[0].main;
+        const icon = emojiFor[condition] || '\uD83C\uDF21\uFE0F';
+
+        result.innerHTML =
+          '<div class="icon">' + icon + '</div>' +
+          '<h3>' + data.name + '</h3>' +
+          '<p><strong>' + celsius + ' \u00B0C</strong></p>' +
+          '<p>' + condition + '</p>' +
+          (fromCache ? '<small>(from cache)</small>' : '');
+      } catch (error) {
+        result.innerHTML = '<p class="error">' + error.message + '</p>';
+      } finally {
+        loading.style.display = 'none';
+      }
+    }
+
+    document.getElementById('search-btn').addEventListener('click', search);
+    cityInput.addEventListener('keyup', e => { if (e.key === 'Enter') search(); });
+  </script>
+</body>
+</html>

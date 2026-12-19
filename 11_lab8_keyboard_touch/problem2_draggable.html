@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Draggable element</title>
+  <style>
+    body { margin: 0; height: 100vh; font-family: Arial, sans-serif;
+           background: #f1f5f9; text-align: center; overflow: hidden; }
+    #box {
+      position: absolute;
+      top: 120px; left: 50%;
+      width: 60px; height: 60px;
+      margin-left: -30px;
+      background: #10b981;
+      border-radius: 10px;
+      cursor: grab;
+      touch-action: none;                 /* no scrolling while dragging */
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <h2>Draggable Element</h2>
+  <p>Click and drag or touch and drag the green square anywhere on the page.</p>
+  <div id="box"></div>
+
+  <script>
+    const box = document.getElementById('box');
+
+    let isDragging = false;
+    let offsetX = 0, offsetY = 0;         // current translate of the box
+    let startX = 0, startY = 0;           // pointer position at drag start
+
+    // works for both mouse events and touch events
+    function getPoint(e) {
+      const p = e.touches ? e.touches[0] : e;
+      return { x: p.clientX, y: p.clientY };
+    }
+
+    function dragStart(e) {
+      const p = getPoint(e);
+      isDragging = true;
+      startX = p.x - offsetX;
+      startY = p.y - offsetY;
+    }
+
+    function dragMove(e) {
+      if (!isDragging) return;
+      if (e.cancelable) e.preventDefault();
+      const p = getPoint(e);
+      offsetX = p.x - startX;
+      offsetY = p.y - startY;
+      box.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+    }
+
+    function dragEnd() { isDragging = false; }
+
+    box.addEventListener('mousedown', dragStart);
+    box.addEventListener('touchstart', dragStart, { passive: true });
+
+    document.addEventListener('mousemove', dragMove);
+    document.addEventListener('touchmove', dragMove, { passive: false });
+
+    document.addEventListener('mouseup', dragEnd);
+    document.addEventListener('touchend', dragEnd);
+  </script>
+</body>
+</html>

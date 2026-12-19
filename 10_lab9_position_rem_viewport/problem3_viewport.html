@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Problem 3 - Meta viewport</title>
+
+  <!-- Step 1: open the page WITHOUT this tag (comment it out) in Device Mode.
+       Step 3: add it back and compare. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    .container {
+      width: 960px;                  /* fixed-width container */
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Fixed-width page</h1>
+    <p>This container is 960px wide. Without the viewport meta tag a phone
+       pretends to be about 980px wide and shrinks the whole page; with the tag
+       the layout viewport matches the real device width.</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quadratic Equation Roots</title>
+  <style>
+    /* red border while the focused control holds a non-integer or an
+       out-of-range value (a = 0 is allowed by the browser, so no red border) */
+    input[type="number"]:focus:invalid { border: 2px solid red; }
+
+    /* red border added by JavaScript after clicking "Calculate roots" */
+    input.invalid { border: 2px solid red; }
+
+    input[type="number"] { width: 5em; }
+  </style>
+</head>
+<body>
+  <h1>Quadratic Equation Roots Calculator</h1>
+
+  <p>This web page finds the roots of a polynomial equation of the following form:<br>
+     <var>a</var><var>x</var><sup>2</sup> + <var>b</var><var>x</var> + <var>c</var> = 0</p>
+
+  <p><var>a</var>, <var>b</var>, and <var>c</var> must be integers between -99 and +99,
+     and <var>a</var> must be non-zero.</p>
+
+  <p>
+    <label for="a"><var>a</var>:</label>
+    <input type="number" id="a" min="-99" max="99" step="1">
+    &nbsp;
+    <label for="b"><var>b</var>:</label>
+    <input type="number" id="b" min="-99" max="99" step="1">
+    &nbsp;
+    <label for="c"><var>c</var>:</label>
+    <input type="number" id="c" min="-99" max="99" step="1">
+  </p>
+
+  <p><button id="calculate" type="button">Calculate roots</button></p>
+
+  <p id="solution"></p>
+
+  <script>
+    const inputs = {
+      a: document.getElementById('a'),
+      b: document.getElementById('b'),
+      c: document.getElementById('c')
+    };
+    const solution = document.getElementById('solution');
+
+    // integer between -99 and +99 (and optionally non-zero)
+    function isValid(text, nonZero) {
+      if (text.trim() === '') return false;
+      const n = Number(text);
+      if (!Number.isInteger(n) || n < -99 || n > 99) return false;
+      return !(nonZero && n === 0);
+    }
+
+    document.getElementById('calculate').addEventListener('click', () => {
+      solution.innerHTML = '';                       // erase previous solution
+      const messages = [];
+
+      ['a', 'b', 'c'].forEach(name => {
+        const ok = isValid(inputs[name].value, name === 'a');
+        inputs[name].classList.toggle('invalid', !ok);
+        if (!ok) {
+          const kind = name === 'a' ? 'a non-zero integer' : 'an integer';
+          messages.push('Invalid entry for ' + name + '. Must be ' + kind +
+                        ' between -99 and +99.');
+        }
+      });
+
+      if (messages.length > 0) {
+        alert(messages.join('\n'));
+        return;
+      }
+
+      const a = Number(inputs.a.value);
+      const b = Number(inputs.b.value);
+      const c = Number(inputs.c.value);
+      const discriminant = b * b - 4 * a * c;
+
+      if (discriminant < 0) {                        // b^2 < 4ac
+        solution.innerHTML = 'Solution: <var>x</var>\u2019s roots are imaginary';
+      } else if (discriminant === 0) {               // b^2 = 4ac
+        const root = -b / (2 * a);
+        solution.innerHTML = 'Solution: <var>x</var> = ' + root.toFixed(3);
+      } else {                                       // b^2 > 4ac
+        const root1 = (-b + Math.sqrt(discriminant)) / (2 * a);
+        const root2 = (-b - Math.sqrt(discriminant)) / (2 * a);
+        solution.innerHTML = 'Solution: <var>x</var> = ' + root1.toFixed(3) +
+                             ', <var>x</var> = ' + root2.toFixed(3);
+      }
+    });
+  </script>
+</body>
+</html>

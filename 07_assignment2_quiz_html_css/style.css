@@ -1,0 +1,81 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #fff;
+}
+
+/* ---------- page container ---------- */
+.page {
+  width: 700px;
+  margin: 0 auto;
+}
+
+/* ---------- page header ---------- */
+header { padding: 20px 0 10px; }
+.page-title { font-size: 28px; margin: 0 0 8px; }
+.subtitle   { font-size: 12px; margin: 0 0 4px; }
+.byline     { font-size: 9px;  margin: 0 0 10px; color: #555; }
+
+/* ---------- yellow header bars with circles ---------- */
+.question-header {
+  height: 180px;
+  background-color: #ffe08a;
+  background-image:
+    radial-gradient(circle at 20% 30%, #fff 0 22px, transparent 23px),
+    radial-gradient(circle at 75% 25%, #fff 0 30px, transparent 31px),
+    radial-gradient(circle at 55% 80%, #fff 0 26px, transparent 27px),
+    radial-gradient(circle at 10% 85%, #fff 0 18px, transparent 19px),
+    radial-gradient(circle at 90% 78%, #fff 0 20px, transparent 21px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.question-header h2 {
+  margin: 0;
+  padding: 8px 12px;
+  background: #fff;
+  font-size: 28px;
+}
+
+/* ---------- choice grid: multi-row flexbox ---------- */
+.choice-grid {
+  display: flex;
+  flex-wrap: wrap;                    /* items wrap onto the next row  */
+  justify-content: space-between;     /* as much space as possible     */
+  row-gap: 20px;                      /* 20px between rows             */
+  padding: 20px 0;                    /* 20px above first / below last */
+}
+
+.choice-grid-item {
+  width: 32.5%;                       /* includes border (border-box)  */
+  background-color: #f4f4f4;
+  border: 1px solid #dcdcdc;
+  padding: 10px;                      /* border-to-content space       */
+}
+
+.choice-image {
+  display: block;
+  width: 100%;                        /* shrinks to fit its container  */
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.checkbox {
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin-top: 8px;
+}
+
+/* ---------- mobile layout ---------- */
+@media (max-width: 700px) {
+  .page { width: 95%; }
+  .question-header { background-image: none; }   /* no yellow circles */
+}
+
+@media (max-width: 500px) {
+  .choice-grid-item { width: 49%; }
+}

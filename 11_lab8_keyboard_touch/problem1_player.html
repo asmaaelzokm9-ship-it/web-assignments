@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keyboard-controlled player</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f1f5f9; padding: 1rem; }
+
+    #board {
+      position: relative;
+      width: 400px;
+      height: 250px;
+      background: #e5e7eb;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    #player {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 40px;
+      height: 40px;
+      background: #4f46e5;
+      border-radius: 6px;
+      transition: transform 0.2s ease;       /* smooth movement */
+    }
+  </style>
+</head>
+<body>
+  <p>Use your keyboard's arrow keys to move the blue square.</p>
+  <div id="board"><div id="player"></div></div>
+
+  <script>
+    const board  = document.getElementById('board');
+    const player = document.getElementById('player');
+
+    const STEP = 20;
+    let x = 0;                      // translate offsets (px)
+    let y = 0;
+    const maxX = board.clientWidth  - player.offsetWidth  - 20;
+    const maxY = board.clientHeight - player.offsetHeight - 20;
+
+    document.addEventListener('keydown', (event) => {
+      switch (event.key) {
+        case 'ArrowUp':    y -= STEP; break;
+        case 'ArrowDown':  y += STEP; break;
+        case 'ArrowLeft':  x -= STEP; break;
+        case 'ArrowRight': x += STEP; break;
+        default: return;                     // ignore other keys
+      }
+      event.preventDefault();                // stop the page from scrolling
+      x = Math.max(0, Math.min(maxX, x));    // keep the square inside the board
+      y = Math.max(0, Math.min(maxY, y));
+      player.style.transform = `translate(${x}px, ${y}px)`;
+    });
+  </script>
+</body>
+</html>

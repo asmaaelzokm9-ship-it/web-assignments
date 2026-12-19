@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Responsive Navigation Bar</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f0f4f8;
+    }
+
+    /* ===== Mobile first (default) ===== */
+    .navbar {
+      background: #4f46e5;
+      color: #fff;
+      padding: 0.75rem 1rem;
+      display: flex;
+      flex-wrap: wrap;               /* lets the links drop under the logo */
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo { font-weight: bold; font-size: 1.1rem; }
+
+    .hamburger {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      display: none;                 /* hidden by default on mobile */
+      flex-direction: column;
+      width: 100%;                   /* full width of the screen */
+      list-style: none;
+      margin: 0.5rem 0 0;
+      padding: 0;
+    }
+
+    .nav-links.open { display: flex; }   /* toggled by JavaScript */
+
+    .nav-links a {
+      display: block;
+      padding: 0.75rem 0;
+      color: #fff;
+      text-decoration: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .content { padding: 1.5rem 1rem; }
+
+    /* ===== Desktop: 768px and wider ===== */
+    @media (min-width: 768px) {
+      .navbar {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 2rem;
+      }
+
+      .hamburger { display: none; }     /* completely hidden */
+
+      .nav-links {
+        display: flex;                  /* always visible, even without .open */
+        flex-direction: row;            /* horizontal, next to the logo */
+        width: auto;
+        margin: 0;
+        gap: 1.5rem;
+      }
+
+      .nav-links a {
+        padding: 0;
+        border-top: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">MyWebsite</div>
+    <button id="hamburger-menu" class="hamburger" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+    <ul id="nav-links" class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="content">
+    <h2>Welcome to the Website</h2>
+    <p>Resize your browser window to see the navigation bar change from a mobile to a desktop view.</p>
+  </section>
+
+  <script>
+    const hamburger = document.getElementById('hamburger-menu');
+    const navLinks  = document.getElementById('nav-links');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');   // add/remove "open"
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+  </script>
+</body>
+</html>

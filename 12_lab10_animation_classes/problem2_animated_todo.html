@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animated To-Do List</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f1f5f9; padding: 1rem; }
+    .app { max-width: 480px; margin: 0 auto; }
+
+    .row { display: flex; gap: 0.5rem; }
+    #taskInput { flex: 1; padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 6px; }
+    #addBtn { padding: 0.5rem 1rem; border: none; border-radius: 6px; background: #2563eb; color: #fff; font-weight: bold; cursor: pointer; }
+
+    ul { list-style: none; padding: 0; margin: 1rem 0 0; }
+    li { background: #fff; padding: 0.6rem 0.8rem; margin-bottom: 0.5rem; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+
+    /* fade-in + slight scale-up */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    .fade-in { animation: fadeIn 0.5s ease forwards; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h2>2. Animated To-Do List</h2>
+    <div class="row">
+      <input type="text" id="taskInput" placeholder="Enter a new task...">
+      <button id="addBtn">Add Task</button>
+    </div>
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    // each task is managed by its own object
+    class TodoItem {
+      constructor(text) {
+        this.text = text;
+      }
+
+      createHtmlElement() {
+        const li = document.createElement('li');
+        li.textContent = this.text;
+        li.classList.add('fade-in');          // triggers the @keyframes animation
+        return li;
+      }
+    }
+
+    const input = document.getElementById('taskInput');
+    const list  = document.getElementById('taskList');
+
+    document.getElementById('addBtn').addEventListener('click', () => {
+      const text = input.value.trim();
+      if (text === '') return;
+
+      const item = new TodoItem(text);
+      list.appendChild(item.createHtmlElement());
+      input.value = '';
+      input.focus();
+    });
+  </script>
+</body>
+</html>

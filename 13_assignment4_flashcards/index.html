@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flashcards</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="constants.js" defer></script>
+  <script src="flashcard.js" defer></script>
+  <script src="menu.js" defer></script>
+  <script src="flashcard-screen.js" defer></script>
+  <script src="results-screen.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <!-- Menu screen -->
+  <section id="menu">
+    <div class="menu-box">
+      <h1>FLASHCARDS</h1>
+      <p>Choose a card deck:</p>
+      <div id="choices"></div>
+    </div>
+  </section>
+
+  <!-- Flashcard screen -->
+  <section id="main" class="hidden">
+    <div id="flashcard-container"></div>
+    <div class="status">
+      <div><span class="correct">0</span> right</div>
+      <div><span class="incorrect">0</span> wrong</div>
+    </div>
+  </section>
+
+  <!-- Results screen -->
+  <section id="results" class="hidden">
+    <div class="results-box">
+      <h1>Results</h1>
+      <div class="percent-box"><span class="percent"></span><span class="percent-sign">%</span></div>
+      <p class="stats">
+        <span class="correct"></span> right<br>
+        <span class="incorrect"></span> wrong
+      </p>
+      <button class="continue"></button>
+      <button class="to-menu">Back to menu</button>
+    </div>
+  </section>
+</body>
+</html>

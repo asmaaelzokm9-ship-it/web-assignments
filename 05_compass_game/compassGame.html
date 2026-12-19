@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Compass Game</title>
+  <style>
+    /* ----- compass layout: CSS table values + CHILD selectors (no classes) ----- */
+    #compass { display: table; margin: 20px 0; }
+    #compass > div { display: table-row; }
+    #compass > div > div {
+      display: table-cell;
+      width: 70px;
+      height: 60px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .letter { color: red; font-size: 2em; font-weight: bold; }
+
+    .swap { width: 36px; height: 36px; font-size: 1.1em; cursor: pointer; }
+    .diagonal { transform: rotate(-45deg); }
+
+    /* text controls as narrow as possible: size="1" + no extra width */
+    input[type="text"] { width: 1.2em; text-align: center; }
+
+    #noscript-warning { color: red; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Compass Game</h1>
+
+  <noscript>
+    <p id="noscript-warning">Warning: JavaScript is disabled in your browser. This game cannot work without it.</p>
+  </noscript>
+
+  <p>The direction letters on the "compass" are scrambled. Press the arrows to properly position the direction letters.</p>
+
+  <div id="compass">
+    <div>
+      <div><button class="swap diagonal" id="swapTopLeft" title="Swap top and left">&harr;</button></div>
+      <div><span class="letter" id="top">S</span></div>
+      <div></div>
+    </div>
+    <div>
+      <div><span class="letter" id="left">E</span></div>
+      <div><button class="swap" id="swapLeftRight" title="Swap left and right">&harr;</button></div>
+      <div><span class="letter" id="right">W</span></div>
+    </div>
+    <div>
+      <div></div>
+      <div><span class="letter" id="bottom">N</span></div>
+      <div><button class="swap diagonal" id="swapRightBottom" title="Swap right and bottom">&harr;</button></div>
+    </div>
+  </div>
+
+  <p>To restart the game, press <em>Restart</em>, enter N, S, E, and W in any order
+     in the boxes below, and then press <em>Update</em>.</p>
+
+  <p><button id="restartBtn">Restart</button></p>
+
+  <p>
+    <label for="topInput">Top:</label>
+    <input type="text" id="topInput" size="1" maxlength="1" disabled>
+    <label for="leftInput">Left:</label>
+    <input type="text" id="leftInput" size="1" maxlength="1" disabled>
+    <label for="rightInput">Right:</label>
+    <input type="text" id="rightInput" size="1" maxlength="1" disabled>
+    <label for="bottomInput">Bottom:</label>
+    <input type="text" id="bottomInput" size="1" maxlength="1" disabled>
+  </p>
+
+  <p><button id="updateBtn" disabled>Update</button></p>
+
+  <script>
+    const positions = ['top', 'left', 'right', 'bottom'];
+    const letters = {};
+    const inputs = {};
+    positions.forEach(p => {
+      letters[p] = document.getElementById(p);
+      inputs[p]  = document.getElementById(p + 'Input');
+    });
+    const restartBtn = document.getElementById('restartBtn');
+    const updateBtn  = document.getElementById('updateBtn');
+
+    // swap the text of two direction letters
+    function swap(a, b) {
+      const temp = letters[a].textContent;
+      letters[a].textContent = letters[b].textContent;
+      letters[b].textContent = temp;
+    }
+
+    document.getElementById('swapTopLeft').addEventListener('click', () => swap('top', 'left'));
+    document.getElementById('swapLeftRight').addEventListener('click', () => swap('left', 'right'));
+    document.getElementById('swapRightBottom').addEventListener('click', () => swap('right', 'bottom'));
+
+    function setControlsDisabled(disabled) {
+      positions.forEach(p => { inputs[p].disabled = disabled; });
+      updateBtn.disabled = disabled;
+    }
+
+    // Restart: erase letters, enable the text controls and the Update button
+    restartBtn.addEventListener('click', () => {
+      positions.forEach(p => {
+        letters[p].textContent = '';
+        inputs[p].value = '';
+      });
+      setControlsDisabled(false);
+      inputs.top.focus();
+    });
+
+    // Update: copy the text-control values to the letters, then disable again
+    updateBtn.addEventListener('click', () => {
+      const values = positions.map(p => inputs[p].value.trim().toUpperCase());
+      const valid = ['N', 'S', 'E', 'W'].every(d => values.includes(d)) &&
+                    new Set(values).size === 4;
+      if (!valid) {
+        alert('Please enter each of N, S, E and W exactly once.');
+        return;
+      }
+      positions.forEach((p, i) => {
+        letters[p].textContent = values[i];
+        inputs[p].value = values[i];
+      });
+      setControlsDisabled(true);
+    });
+  </script>
+</body>
+</html>

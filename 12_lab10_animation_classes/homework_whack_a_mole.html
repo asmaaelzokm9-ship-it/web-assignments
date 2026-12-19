@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Whack-a-Mole</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f1f5f9; text-align: center; margin: 0; padding: 1rem; }
+    #score { font-weight: bold; margin-bottom: 0.75rem; }
+
+    /* grid game board */
+    #board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      width: min(90vw, 420px);
+      margin: 0 auto;
+      padding: 12px;
+      background: #d1d5db;
+      border-radius: 8px;
+    }
+
+    .hole {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: #6d45c2;
+      border-radius: 50%;
+      overflow: hidden;                    /* the mole is hidden below the hole's edge */
+    }
+
+    .mole {
+      position: absolute;
+      left: 25%;
+      bottom: 0;
+      width: 50%;
+      height: 50%;
+      background: #fb923c;
+      border-radius: 50% 50% 0 0;
+      cursor: pointer;
+      transform: translateY(110%);         /* hidden state */
+    }
+
+    @keyframes popUp {
+      from { transform: translateY(110%) scale(0.6); }
+      to   { transform: translateY(0)    scale(1); }
+    }
+
+    @keyframes whacked {
+      from { transform: translateY(0) scale(1);   opacity: 1; }
+      to   { transform: translateY(40%) scale(0); opacity: 0; }
+    }
+
+    .mole.up      { animation: popUp 0.3s ease-out forwards; }
+    .mole.whacked { animation: whacked 0.25s ease-in forwards; }
+    .mole.hide    { transform: translateY(110%); }
+  </style>
+</head>
+<body>
+  <h2>3. Whack-a-Mole</h2>
+  <p>Click the moles as they appear to earn points!</p>
+  <div id="score">Score: 0</div>
+  <div id="board"></div>
+
+  <script>
+    class Mole {
+      constructor(boardElement, onWhack) {
+        this.onWhack = onWhack;
+        this.isUp = false;
+        this.timer = null;
+
+        // the hole and the mole are created with JavaScript (not in the HTML)
+        this.hole = document.createElement('div');
+        this.hole.classList.add('hole');
+        this.element = document.createElement('div');
+        this.element.classList.add('mole', 'hide');
+        this.hole.appendChild(this.element);
+        boardElement.appendChild(this.hole);
+
+        // click handled directly inside the class
+        this.element.addEventListener('click', () => this.whack());
+      }
+
+      showAndHide() {
+        if (this.isUp) return;                         // already out of its hole
+        this.isUp = true;
+        this.element.classList.remove('hide', 'whacked');
+        this.element.classList.add('up');              // popUp animation
+
+        this.timer = setTimeout(() => {                // after a short duration
+          this.element.classList.remove('up');
+          this.element.classList.add('hide');          // disappears
+          this.isUp = false;
+        }, 900);
+      }
+
+      whack() {
+        if (!this.isUp) return;                        // only a visible mole counts
+        clearTimeout(this.timer);
+        this.element.classList.remove('up');
+        this.element.classList.add('whacked');         // whacked animation
+        this.onWhack();                                // +1 point
+        setTimeout(() => {
+          this.element.classList.remove('whacked');
+          this.element.classList.add('hide');
+          this.isUp = false;
+        }, 250);
+      }
+    }
+
+    // ---------- main game logic ----------
+    const board = document.getElementById('board');
+    const scoreDisplay = document.getElementById('score');
+    let score = 0;
+
+    const moles = [];
+    for (let i = 0; i < 9; i++) {
+      moles.push(new Mole(board, () => {
+        score++;
+        scoreDisplay.textContent = 'Score: ' + score;
+      }));
+    }
+
+    // game loop: every 800ms a random mole pops up
+    setInterval(() => {
+      const randomMole = moles[Math.floor(Math.random() * moles.length)];
+      randomMole.showAndHide();
+    }, 800);
+  </script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+/* ---------- Base ---------- */
+body {
+  margin: 0;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 18px;
+  color: rgb(51, 51, 51);
+}
+
+/* ---------- Header with background image ---------- */
+header {
+  height: 500px;
+  background-image: linear-gradient(rgba(0, 0, 0, .3), rgba(0, 0, 0, .3)),
+                    url(../images/header.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: top;
+
+  /* vertical + horizontal centring of the title */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+header h1 {
+  max-width: 780px;
+  margin: 0;
+  font-family: 'Roboto Slab', serif;
+  font-size: 36px;
+  font-weight: normal;
+  color: white;
+  text-align: center;
+}
+
+/* ---------- Profile ---------- */
+.profile {
+  text-align: center;
+  line-height: 24px;
+}
+
+.profile img {
+  display: block;
+  width: 100px;
+  margin: -50px auto 0;          /* overlaps the header by 50px */
+  border-radius: 100%;
+  border: 1px solid white;
+}
+
+.profile-text {
+  width: 250px;
+  margin: 0 auto;
+  padding-bottom: 10px;          /* line is 10px under the text */
+  border-bottom: 2px solid #e6e6e6;
+}
+
+.profile-text p { margin: 0; }
+.author  { font-weight: bold; }
+.updated { font-style: italic; }
+
+/* ---------- List ---------- */
+.listicle {
+  width: 66.67%;
+  margin: 0 auto;
+}
+
+.item {
+  display: flex;
+  margin-top: 60px;
+  margin-bottom: 120px;
+}
+
+.item-number,
+.item-content h2 {
+  font-family: 'Roboto Slab', serif;
+  font-size: 36px;
+  font-weight: bold;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.item-number {
+  flex-shrink: 0;
+  width: 40px;
+  color: rgba(0, 0, 0, 0.25);
+}
+
+.item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-content h2 { color: rgb(51, 51, 51); }
+
+.item-content p {
+  line-height: 32px;
+  margin: 20px 0;
+}
+
+.recommendation { margin-bottom: 20px; }
+
+.item-content img {
+  display: block;
+  width: 100%;                   /* 100% of parent width */
+}
+
+/* ---------- Links ---------- */
+a {
+  color: #42b4d6;
+  font-weight: normal;
+  text-decoration: none;
+}
+
+a:hover { text-decoration: underline; }

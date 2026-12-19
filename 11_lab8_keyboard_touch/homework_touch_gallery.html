@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Touch-enabled image gallery</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f1f5f9; text-align: center; margin: 0; padding: 1rem; }
+
+    .gallery {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .viewport {
+      width: min(80vw, 600px);            /* responsive size (bonus) */
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    #photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: transform 0.25s ease, opacity 0.25s ease;   /* slide (bonus) */
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .nav-btn {
+      border: none;
+      background: #475569;
+      color: #fff;
+      font-size: 1.4rem;
+      padding: 0.6rem 0.8rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    #counter { margin-top: 0.75rem; color: #334155; }
+  </style>
+</head>
+<body>
+  <h2>Touch-Enabled Image Gallery</h2>
+
+  <div class="gallery">
+    <button class="nav-btn" id="prev" aria-label="Previous">&#8249;</button>
+    <div class="viewport"><img id="photo" alt="Gallery image"></div>
+    <button class="nav-btn" id="next" aria-label="Next">&#8250;</button>
+  </div>
+  <p id="counter"></p>
+
+  <script>
+    // placeholder images generated as inline SVG (no internet needed)
+    function makeSlide(n, color) {
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'>` +
+        `<rect width='100%' height='100%' fill='${color}'/>` +
+        `<text x='50%' y='50%' fill='white' font-size='64' font-family='Arial' ` +
+        `text-anchor='middle' dominant-baseline='middle'>Image ${n}</text></svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+    const images = ['#4f46e5', '#059669', '#d97706', '#dc2626', '#0891b2']
+      .map((color, i) => makeSlide(i + 1, color));
+
+    const photo   = document.getElementById('photo');
+    const counter = document.getElementById('counter');
+    let currentIndex = 0;
+
+    // one function handles every image update
+    function showImage(direction) {
+      photo.style.opacity = 0;
+      photo.style.transform = `translateX(${direction * -40}px)`;   // slide out
+      setTimeout(() => {
+        photo.src = images[currentIndex];
+        counter.textContent = `${currentIndex + 1} of ${images.length}`;
+        photo.style.transition = 'none';
+        photo.style.transform = `translateX(${direction * 40}px)`;   // start at the other side
+        void photo.offsetWidth;                                      // force reflow
+        photo.style.transition = '';
+        photo.style.opacity = 1;
+        photo.style.transform = 'translateX(0)';                     // slide in
+      }, 250);
+    }
+
+    function nextImage()     { currentIndex = (currentIndex + 1) % images.length; showImage(1); }
+    function previousImage() { currentIndex = (currentIndex - 1 + images.length) % images.length; showImage(-1); }
+
+    document.getElementById('next').addEventListener('click', nextImage);
+    document.getElementById('prev').addEventListener('click', previousImage);
+
+    // ---------- touch gestures ----------
+    const THRESHOLD = 50;      // px
+    let touchStartX = 0;
+
+    photo.addEventListener('touchstart', (e) => {
+      touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+
+    photo.addEventListener('touchmove', (e) => {
+      e.preventDefault();                    // keep the page from scrolling while swiping
+    }, { passive: false });
+
+    photo.addEventListener('touchend', (e) => {
+      const deltaX = e.changedTouches[0].clientX - touchStartX;
+      if (deltaX > THRESHOLD)       previousImage();   // swipe right
+      else if (deltaX < -THRESHOLD) nextImage();       // swipe left
+    });
+
+    // show the first image
+    photo.src = images[0];
+    counter.textContent = `1 of ${images.length}`;
+  </script>
+</body>
+</html>
