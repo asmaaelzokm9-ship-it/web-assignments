@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Compass Game</title>
+  <style>
+    body {
+      margin: 20px;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #1f2430;
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 26px;
+    }
+
+    p {
+      margin: 0 0 14px 0;
+      font-size: 14px;
+      max-width: 620px;
+    }
+
+    /* The compass uses the table values of the display property. */
+    .compass {
+      display: table;
+      margin: 10px 0 24px 0;
+    }
+
+    /* child selector rule for the rows */
+    .compass > div {
+      display: table-row;
+    }
+
+    /* child selector rule for the cells */
+    .compass > div > span {
+      display: table-cell;
+      width: 48px;
+      height: 48px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .letter {
+      font-size: 22px;
+      font-weight: bold;
+      color: #c0392b;
+    }
+
+    .arrow {
+      width: 34px;
+      height: 34px;
+      border: 1px solid #9aa6b8;
+      border-radius: 4px;
+      background: #f4f6fa;
+      color: #2c3e50;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .arrow:hover {
+      background: #e7ecf6;
+    }
+
+    /* the two diagonal buttons */
+    .diagonal {
+      transform: rotate(-45deg);
+    }
+
+    .controls {
+      max-width: 620px;
+      border-top: 1px solid #dfe4ee;
+      padding-top: 14px;
+    }
+
+    .inputs {
+      margin: 12px 0;
+      font-size: 14px;
+    }
+
+    /* the text controls are as narrow as possible and hold one character */
+    .inputs input {
+      width: 1.2em;
+      padding: 1px 2px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .inputs label {
+      margin-right: 4px;
+    }
+
+    .inputs span {
+      margin-right: 12px;
+    }
+
+    button {
+      padding: 6px 14px;
+      border: 1px solid #9aa6b8;
+      border-radius: 4px;
+      background: #f4f6fa;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button:hover:enabled {
+      background: #e7ecf6;
+    }
+
+    button:disabled {
+      color: #9aa6b8;
+      cursor: default;
+    }
+
+    .warning {
+      padding: 10px 12px;
+      background: #fdeaea;
+      border: 1px solid #f3b8b8;
+      color: #b3261e;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Compass Game</h1>
+  <p>The direction letters on the "compass" are scrambled. Press the arrows to properly position the direction letters.</p>
+
+  <noscript>
+    <p class="warning">This game needs JavaScript. Please turn JavaScript on in your browser, then reload the page.</p>
+  </noscript>
+
+  <div class="compass">
+    <div>
+      <span><button id="swap-top-left" class="arrow diagonal" title="Swap the top and left letters">&#8594;</button></span>
+      <span id="cell-top" class="letter"></span>
+      <span></span>
+    </div>
+    <div>
+      <span id="cell-left" class="letter"></span>
+      <span><button id="swap-left-right" class="arrow" title="Swap the left and right letters">&#8596;</button></span>
+      <span id="cell-right" class="letter"></span>
+    </div>
+    <div>
+      <span></span>
+      <span id="cell-bottom" class="letter"></span>
+      <span><button id="swap-bottom-right" class="arrow diagonal" title="Swap the right and bottom letters">&#8594;</button></span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <p>To restart the game, press <em>Restart</em>, enter N, S, E, and W in any order in the boxes below, and then press <em>Update</em>.</p>
+
+    <button id="restart-button">Restart</button>
+
+    <p class="inputs">
+      <span><label for="top-input">Top:</label><input id="top-input" type="text" maxlength="1" size="1" disabled></span>
+      <span><label for="left-input">Left:</label><input id="left-input" type="text" maxlength="1" size="1" disabled></span>
+      <span><label for="right-input">Right:</label><input id="right-input" type="text" maxlength="1" size="1" disabled></span>
+      <span><label for="bottom-input">Bottom:</label><input id="bottom-input" type="text" maxlength="1" size="1" disabled></span>
+    </p>
+
+    <button id="update-button" disabled>Update</button>
+  </div>
+
+  <script>
+    const cells = {
+      top: document.getElementById("cell-top"),
+      left: document.getElementById("cell-left"),
+      right: document.getElementById("cell-right"),
+      bottom: document.getElementById("cell-bottom")
+    };
+
+    const inputs = {
+      top: document.getElementById("top-input"),
+      left: document.getElementById("left-input"),
+      right: document.getElementById("right-input"),
+      bottom: document.getElementById("bottom-input")
+    };
+
+    const restartButton = document.getElementById("restart-button");
+    const updateButton = document.getElementById("update-button");
+
+    // Start with the four letters in the wrong places, controls switched off.
+    cells.top.textContent = "S";
+    cells.left.textContent = "N";
+    cells.right.textContent = "W";
+    cells.bottom.textContent = "E";
+
+    function swap(first, second) {
+      const saved = cells[first].textContent;
+      cells[first].textContent = cells[second].textContent;
+      cells[second].textContent = saved;
+    }
+
+    document.getElementById("swap-top-left").addEventListener("click", function () {
+      swap("top", "left");
+    });
+
+    document.getElementById("swap-left-right").addEventListener("click", function () {
+      swap("left", "right");
+    });
+
+    document.getElementById("swap-bottom-right").addEventListener("click", function () {
+      swap("right", "bottom");
+    });
+
+    restartButton.addEventListener("click", function () {
+      for (const key in cells) {
+        cells[key].textContent = "";
+        inputs[key].value = "";
+        inputs[key].disabled = false;
+      }
+      updateButton.disabled = false;
+      inputs.top.focus();
+    });
+
+    updateButton.addEventListener("click", function () {
+      for (const key in cells) {
+        cells[key].textContent = inputs[key].value.toUpperCase();
+        inputs[key].disabled = true;
+      }
+      updateButton.disabled = true;
+    });
+  </script>
+</body>
+</html>
